@@ -1,120 +1,73 @@
-<div align="center">
+# 🧉 마테 오 무에르테 (MATE O MUERTE)
 
-![MATE O MUERTE](docs/img/portada.jpg)
+**은하계의 마지막 마테를 되찾는 아르헨티나풍 레트로 런앤건.** 2126년, AI 예르마-9000이 온 우주의 마테 잎을 훔칩니다. 방송 중 빈 마테 잔을 들어 올린 알란은 동료들과 은하를 가로지릅니다.
 
-# 🧉 MATE O MUERTE
+[원작 플레이 (스페인어)](https://gentleman-programming.github.io/mate-o-muerte/) · [원작 저장소](https://github.com/Gentleman-Programming/mate-o-muerte) · [스페인어 원문](README.es.md) · [라이선스](LICENSE)
 
-**Run & gun retro para el navegador: 10 niveles, 3 vidas y una galaxia sin yerba.**
+![한국어판 타이틀 메뉴](docs/img/ko-title.jpg)
 
-### [▶ JUGAR AHORA](https://gentleman-programming.github.io/mate-o-muerte/)
+| 캐릭터 선택 | 미시오네스 정글 |
+|---|---|
+| ![한국어 캐릭터 선택](docs/img/ko-select.jpg) | ![1스테이지 한국어 HUD와 조작 안내](docs/img/ko-play.jpg) |
 
-Sin instalar nada · Teclado, joystick o celular · De a uno o de a dos
+## 플레이
 
-</div>
+- 메인 메뉴의 **게임 시작** 또는 **2인 협동**을 선택합니다. 두 사람이 같은 화면에서 플레이할 수 있습니다.
+- 기본 스테이지는 10개, 비밀 스테이지는 1개입니다. 스테이지마다 전투 환경과 마지막 보스가 달라집니다.
+- 목숨은 3개로 시작합니다. 모두 잃어도 해당 스테이지에서 재도전하거나 캐릭터를 바꿀 수 있습니다.
+- 빛나는 벽 뒤에 숨은 **황금 마테 잔**을 찾아 보세요. 5개를 모으면 비밀 구역이 열립니다.
 
-> Año 2126. YERMA-9000, una IA que nunca entendió el amargo, se robó toda la yerba del universo.
-> Alan levantó el mate en pleno stream y estaba vacío. **Eso ya era personal.**
-
-![Partida: selva, desierto, nave y jefe final](docs/img/partida.gif)
-
-Hecho para la **Gentleman Game Jam: 10 niveles, 3 vidas**. Código, arte, música y universo originales.
-
-## Cómo se juega
-
-| Acción | Teclado | Joystick | Táctil |
+| 조작 | 키보드 (1인) | 패드 | 터치 |
 |---|---|---|---|
-| Moverse y apuntar | Flechas o WASD | Stick o cruceta | Stick |
-| Disparar | X / J | X / RT | FUEGO |
-| Saltar | Z / K / Espacio | A | SALTO |
-| Especial | C / L | Y | ESP |
-| Cambiar de arma | V / I | B / LB | ARMA |
-| Apuntar sin moverse | Shift / U | RB / LT | — |
-| Pausa | Esc / P | Start | II |
-| Silenciar | M | — | — |
+| 이동·조준 | WASD / 방향키 | 스틱 / 방향 패드 | 스틱 |
+| 발사 | X / J | X / RT | 발사 |
+| 점프 | Z / K / 스페이스 | A | 점프 |
+| 필살기 | C / L | Y | 필살 |
+| 무기 변경 | V / I | B / LB | 무기 |
+| 제자리 조준 | Shift / U | RB / LT | — |
+| 일시 정지 | Esc / P | Start | II |
+| 음소거 | M | — | — |
 
-**De a dos:** P1 usa WASD + F (tiro), G (salto), H (especial), R (arma). P2 usa flechas + K, L, O, I, o un joystick.
+**협동 키보드:** 플레이어 1은 WASD와 F/G/H/R, 플레이어 2는 방향키와 K/L/O/I로 이동·발사·점프·필살기·무기를 조작합니다. 패드가 하나면 플레이어 2에 배정됩니다. 아래를 누르면 엎드리고, 아래와 점프를 같이 누르면 발판을 내려갑니다.
 
-Tres cosas que conviene saber:
+## 구현된 시스템
 
-1. **El salto es un ataque.** Mientras girás en el aire disparás en las ocho direcciones y sos un blanco más chico.
-2. **Abajo es cuerpo a tierra.** Muchas balas pasan por arriba. Abajo + salto te baja de la plataforma.
-3. **Repetir arma la mejora.** Juntá la misma dos veces y sube de nivel. Si perdés una vida, perdés solo la que tenés en la mano.
+| 캐릭터 | 체력 | 특징 | 필살기 |
+|---|---:|---|---|
+| 알란 | 3 | 빠른 연사 | 리팩터: 적 탄환을 지우고 화면 전체를 공격 |
+| 말레나 | 2 | 빠른 이동과 이단 점프 | 2×4: 진행을 느리게 만듦 |
+| 엘 타노 | 5 | 높은 공격력, 밀려나지 않음 | 파리야: 탄환을 반사하는 방패 |
+| 파콘 | 3 | 높은 점프와 빠른 게이지 충전 | 볼레아도라: 적을 추적하는 투척물 |
+| ??? | 4 | 숨겨진 캐릭터 | 힌트는 캐릭터 선택 화면에 표시 |
 
-¿Perdiste las tres vidas? Un botón y estás de vuelta en el mismo nivel.
+- **전투:** 지상과 공중에서 8방향 조준이 됩니다. 회전 점프 중 피격 범위가 줄어듭니다. 플라스마·확산탄·레이저·화염방사기·로켓·유도탄 중 최대 2종을 들고 다닙니다. 같은 무기를 다시 주우면 최대 3단계까지 강화합니다. 목숨을 잃으면 현재 손에 든 무기만 사라집니다.
+- **스테이지:** 저격 창, 이동 발판, 점멸 레이저, 돌풍, 얼음, 컨베이어, 프레스, 낮은 중력 등을 스테이지별로 조합합니다. 마지막 보스는 세 단계로 싸웁니다.
+- **기록:** 클리어 화면에서 시간·처치 수·명중률·콤보·피격 수를 확인합니다. 순위 상위 10개와 12개 업적, 진행도, 소리 설정은 브라우저에 저장됩니다.
+- **한글화:** 메뉴, 선택 화면, 이야기, 조작 안내판, 전투 알림, 스테이지·보스 이름, 점수·업적, 모바일 버튼을 번역했습니다. 키 바인딩, 캐릭터·스테이지 ID, 저장 형식과 원작 로고·아트는 유지했습니다.
 
-## Elegí quién ceba
+## 로컬 실행
 
-![Selector de personajes](docs/img/personajes.jpg)
-
-| Personaje | Vida | Rasgo | Especial |
-|---|:-:|---|---|
-| **Alan**, el Gentleman | 3 | Gatillo rápido | **Refactor**: borra las balas y golpea toda la pantalla |
-| **Malena**, la Voltio | 2 | Doble salto, la más veloz | **2x4**: el mundo baila en cámara lenta |
-| **El Tano**, el Yunque | 5 | Más daño, no retrocede | **Parrilla**: escudo que devuelve las balas |
-| **Facón**, el Gaucho | 3 | Salto alto, especial más rápido | **Boleadoras**: diez que buscan enemigos |
-| **???** | 4 | Secreto | Hay un código que conocés de memoria 👀 |
-
-## Diez mundos y uno escondido
-
-![Los diez niveles, el modo cooperativo y un lugar que tenés que encontrar](docs/img/niveles.jpg)
-
-Cada nivel suma una mecánica: ventanas con francotiradores, plataformas a oscuras, láseres con ritmo, buggies y viento, hielo, cintas y prensas, mutantes, gravedad reducida. Todos terminan con un jefe distinto, y el último tiene tres fases.
-
-![Nueve de los jefes](docs/img/jefes.jpg)
-
-La [guía del juego](docs/guia-del-juego.md) tiene armas, enemigos y patrones de cada jefe. **Tiene spoilers.**
-
-## Correrlo en tu máquina
-
-Necesitás Node.js 20.11 o más nuevo. No hay dependencias ni build.
-
-```bash
-git clone https://github.com/Gentleman-Programming/mate-o-muerte.git
-cd mate-o-muerte
-npm start     # http://localhost:8080
-npm test      # 83 pruebas, incluido un bot que termina los 11 niveles
+```sh
+npm start  # http://localhost:8080
+npm test   # Node.js 테스트 83개
 ```
 
-Es un sitio estático con rutas relativas: para publicarlo alcanza con subir la carpeta.
+Node.js 20.11 이상이 필요합니다. 외부 npm 의존성이나 게임 빌드 단계는 없습니다. 브라우저에서 볼 때는 상대 경로의 ES 모듈과 이미지 로딩을 위해 HTTP 서버로 여세요.
 
-## Por dentro
+## 기술 상세
 
-| | |
+| 영역 | 구현 |
 |---|---|
-| **Juego** | JavaScript con ES modules, sin framework ni dependencias |
-| **Gráficos** | Canvas 2D a 960×540, parallax de cuatro capas, niebla, luces y partículas |
-| **Sonido** | WebAudio: 18 temas y 49 efectos sintetizados en vivo, sin archivos de audio |
-| **Arte** | 108 imágenes generadas con Codex CLI y recortadas con Python |
-| **Pruebas** | La simulación corre en Node sin navegador, y un bot la juega entera |
+| 화면 | `src/game.js` 상태 관리, `src/render.js` Canvas 2D 렌더링, 960×540 논리 해상도 |
+| 그림 | 108개 WebP와 `assets/atlas.json`. 배경 레이어별 스크롤과 안개·광원·파티클을 조합 |
+| 한글 | 라틴 화면 글자는 원작 5×7 비트맵 유지. `src/font.js`가 한글 글리프에만 자체 제공 글꼴을 적용하고 줄바꿈과 가운데 정렬 폭을 함께 계산 |
+| 시뮬레이션 | `src/sim/`에 레벨·충돌·플레이어·적·보스 로직을 분리. 60Hz 고정 간격으로 진행 |
+| 입력 | `src/input.js`에서 키보드·Gamepad API·터치 입력을 같은 액션으로 변환 |
+| 소리 | `src/audio.js`와 `src/songs.js`: Web Audio로 곡과 효과음을 실시간 합성 |
+| 검증 | 83개 Node 테스트에 협동 규칙과 11개 스테이지 자동 클리어 포함. 한국어판은 Chromium에서 타이틀·선택·첫 전투·일시 정지까지 확인 |
 
-| Documento | Para qué |
-|---|---|
-| [Guía del juego](docs/guia-del-juego.md) | Armas, enemigos, jefes, secretos y logros |
-| [Arquitectura](docs/arquitectura.md) | Cómo está armado el código y por qué |
-| [Arte](docs/arte.md) | Del prompt al sprite: cómo se generó cada imagen |
-| [Audio](docs/audio.md) | Cómo se escribe una canción con texto |
-| [Extender el juego](docs/extender.md) | Sumar niveles, enemigos, jefes, armas o personajes |
-| [Consignas de la jam](docs/consignas.md) | Cada requisito y dónde está resuelto |
+원작 상세 문서는 스페인어로 보존했습니다: [게임 가이드 (스포일러)](docs/guia-del-juego.md) · [구조](docs/arquitectura.md) · [아트](docs/arte.md) · [오디오](docs/audio.md) · [확장](docs/extender.md).
 
-## Ficha de entrega
+## 원작 및 크레딧
 
-| | |
-|---|---|
-| **Nombre** | MATE O MUERTE |
-| **Jugar** | <https://gentleman-programming.github.io/mate-o-muerte/> |
-| **Repositorio** | <https://github.com/Gentleman-Programming/mate-o-muerte> |
-| **Tecnologías** | JavaScript, Canvas 2D, WebAudio, Gamepad API. Python con Pillow y NumPy para recortar sprites |
-| **Herramientas de IA** | Gentle Shell con Claude Opus 5.6 (código, diseño y música) y Codex CLI (todo el arte) |
-| **Tiempo de desarrollo** | Alrededor de una hora y cuarto, sin contar esta documentación |
-
-## Licencia
-
-[MIT](LICENSE).
-
----
-
-<div align="center">
-
-Hecho por [Gentleman Programming](https://github.com/Gentleman-Programming). Ahora te toca cebar. 🧉
-
-</div>
+원작 [Gentleman Programming](https://github.com/Gentleman-Programming), [MIT](LICENSE). Gentleman Game Jam 출품작입니다. 원작의 게임, 캐릭터, 아트, 음악을 바탕으로 한 비공식 한국어판입니다. 원작 아트 제작 방식은 [아트 문서](docs/arte.md)에 나옵니다. 한국어 UI 글꼴은 Noto Sans KR 서브셋이며 [SIL Open Font License 1.1](assets/OFL-Mate-Hangul.txt)을 따릅니다.
