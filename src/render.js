@@ -1,6 +1,6 @@
 import { VIEW, HEROES, WEAPONS } from './sim/data.js';
 import { drawFrame, image, tilePattern, tiles } from './assets.js';
-import { drawText } from './font.js';
+import { drawText, textWidth } from './font.js';
 import { controlNames } from './input.js';
 
 // Atmosphere of each place: fog between layers, light shafts, tint of the void under the pits.
@@ -420,7 +420,7 @@ export class Renderer {
       if (d > 420) continue;
       const lines = SIGNS[s.text](names);
       this.ctx.globalAlpha = Math.min(1, (420 - d) / 140);
-      const width = Math.max(...lines.map(l => l.length)) * 12 + 26, y = s.y - 262;
+      const width = Math.max(...lines.map(l => textWidth(l))) + 26, y = s.y - 262;
       this.ctx.fillStyle = 'rgba(10,8,24,0.72)';
       this.ctx.fillRect(s.x - width / 2, y, width, 24 + lines.length * 22);
       this.ctx.fillStyle = '#7dff5a';

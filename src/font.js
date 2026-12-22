@@ -36,7 +36,9 @@ function glyph(ch, color) {
   return c;
 }
 
-export const textWidth = (s, scale = 2) => String(s).length * CHAR_W * scale - scale;
+const hangul = ch => /[가-힣]/.test(ch);
+const advance = ch => hangul(ch) ? 9 : CHAR_W;
+export const textWidth = (s, scale = 2) => ([...String(s)].reduce((n, ch) => n + advance(ch), 0) - 1) * scale;
 
 /** align: 0 left, 0.5 center, 1 right. A dark copy underneath keeps text readable on any art. */
 export function drawText(ctx, s, x, y, { scale = 2, color = '#fff', align = 0, shadow = '#0b0714' } = {}) {
@@ -44,14 +46,27 @@ export function drawText(ctx, s, x, y, { scale = 2, color = '#fff', align = 0, s
   let cx = Math.round(x - textWidth(str, scale) * align);
   const cy = Math.round(y);
   for (const ch of str) {
-    if (ch !== ' ') {
+    if (hangul(ch)) {
+      ctx.save();
+      ctx.font = `700 ${9 * scale}px "Mate Hangul", sans-serif`;
+      ctx.textBaseline = 'top';
+      if (shadow) {
+        ctx.lineWidth = 1.35 * scale;
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = shadow;
+        ctx.strokeText(ch, cx, cy - scale, 8.5 * scale);
+      }
+      ctx.fillStyle = color;
+      ctx.fillText(ch, cx, cy - scale, 8.5 * scale);
+      ctx.restore();
+    } else if (ch !== ' ') {
       if (shadow) {
         const d = glyph(ch, shadow);
         for (const [ox, oy] of OUTLINE) ctx.drawImage(d, cx + ox * scale, cy + (oy - TOP) * scale, 5 * scale, 10 * scale);
       }
       ctx.drawImage(glyph(ch, color), cx, cy - TOP * scale, 5 * scale, 10 * scale);
     }
-    cx += CHAR_W * scale;
+    cx += advance(ch) * scale;
   }
 }
 
@@ -59,7 +74,7 @@ export function wrapText(s, maxChars) {
   const lines = [''];
   for (const word of s.split(' ')) {
     const last = lines.at(-1);
-    if (last && (last + ' ' + word).length > maxChars) lines.push(word);
+    if (last && textWidth(last + ' ' + word, 1) > maxChars * CHAR_W) lines.push(word);
     else lines[lines.length - 1] = last ? last + ' ' + word : word;
   }
   return lines;

@@ -77,10 +77,10 @@ export function readPlayer(index) {
 }
 
 export function controlNames(index = 0) {
-  if (input.device === 'touch') return { move: 'STICK', jump: 'SALTO', shoot: 'FUEGO', special: 'ESP', swap: 'ARMA', lock: '-' };
-  if (input.device === 'pad') return { move: 'STICK', jump: 'A', shoot: 'X', special: 'Y', swap: 'B', lock: 'RB' };
-  if (input.coop) return index ? { move: 'FLECHAS', jump: 'L', shoot: 'K', special: 'O', swap: 'I', lock: 'U' } : { move: 'WASD', jump: 'G', shoot: 'F', special: 'H', swap: 'R', lock: 'T' };
-  return { move: 'FLECHAS', jump: 'Z', shoot: 'X', special: 'C', swap: 'V', lock: 'SHIFT' };
+  if (input.device === 'touch') return { move: '스틱', jump: '점프', shoot: '발사', special: '필살', swap: '무기', lock: '-' };
+  if (input.device === 'pad') return { move: '스틱', jump: 'A', shoot: 'X', special: 'Y', swap: 'B', lock: 'RB' };
+  if (input.coop) return index ? { move: '방향키', jump: 'L', shoot: 'K', special: 'O', swap: 'I', lock: 'U' } : { move: 'WASD', jump: 'G', shoot: 'F', special: 'H', swap: 'R', lock: 'T' };
+  return { move: '방향키', jump: 'Z', shoot: 'X', special: 'C', swap: 'V', lock: 'SHIFT' };
 }
 
 const releaseAll = () => { keys.clear(); for (const a of ACTIONS) touch[a] = false; };

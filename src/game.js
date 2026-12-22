@@ -15,18 +15,18 @@ const CX = VIEW.w / 2;
 const GREEN = '#7dff5a', GOLD = '#ffd23f', PINK = '#ff4fc3', DIM = '#8d86ad';
 
 const STORY = [
-  ['story_1', 'AÑO 2126. LA GALAXIA ENTERA ESTÁ EN PAZ GRACIAS A UNA SOLA COSA: LA RONDA DE MATE.'],
-  ['story_2', 'HASTA QUE YERMA-9000, UNA IA QUE NUNCA ENTENDIÓ EL AMARGO, SE ROBÓ TODA LA YERBA DEL UNIVERSO.'],
-  ['story_3', 'ALAN ESTABA EN PLENO STREAM CUANDO LEVANTÓ EL MATE... Y ESTABA VACÍO. ESO YA ERA PERSONAL.'],
-  ['story_4', 'QUEDA UN SOLO MATE EN LA GALAXIA. LO TIENE ELLA. Y HAY CUATRO LOCOS QUE LO VAN A IR A BUSCAR.'],
+  ['story_1', '2126년. 온 은하에 평화가 찾아온 건 딱 한 가지, 다 같이 돌려 마시는 마테 덕분이었다.'],
+  ['story_2', '그 쌉쌀한 맛을 도무지 이해 못 한 AI 예르마-9000이 온 우주의 마테 잎을 훔쳐 가기 전까지는.'],
+  ['story_3', '알란은 방송 중에 마테 잔을 들었다. 텅 비어 있었다. 이제 남의 일이 아니었다.'],
+  ['story_4', '은하에 남은 마테는 딱 한 잔. 예르마가 가지고 있다. 그걸 되찾으러 네 명이 나선다.'],
 ];
-const ENDING = ['YERMA-9000 CAYÓ. LA YERBA VOLVIÓ A LLOVER SOBRE EL MUNDO Y LA RONDA SIGUIÓ GIRANDO.', 'DICEN QUE EN SUS ÚLTIMOS CIRCUITOS LA MÁQUINA PROBÓ UN AMARGO. Y POR FIN ENTENDIÓ TODO.'];
+const ENDING = ['예르마-9000이 쓰러졌다. 마테 잎이 비처럼 내리고 다시 잔이 돌아가기 시작했다.', '기계는 마지막 순간 쌉쌀한 마테를 맛보았다고 한다. 그제야 모든 걸 이해했다.'];
 const QUIPS = {
-  alan: ['LOCO, ¿QUIÉN PUSHEÓ ESTO A PRODUCCIÓN?', 'PRIMERO LOS CONCEPTOS. DESPUÉS, LOS TIROS.', 'ESTO NO COMPILA, PERO EXPLOTA HERMOSO.', '¡PONETE LAS PILAS, YERMA!'],
-  malena: ['SI NO PUEDO BAILAR, NO ES MI REVOLUCIÓN.', 'UN, DOS, TRES... Y AL PISO.', 'QUE SUENE EL BANDONEÓN.', 'CONMIGO NO SE PIERDE EL COMPÁS.'],
-  tano: ['EL FUEGO SE RESPETA.', 'VUELTA Y VUELTA, Y A LA PARRILLA.', '¿QUIÉN TRAJO EL PAN?', 'ESTO SE HACE LENTO, PERO SALE BIEN.'],
-  facon: ['NO HAY POTRO QUE NO SE DOME.', 'LA PAMPA ES GRANDE, PERO YO LLEGO.', 'CON PERMISO, VENGO A BUSCAR LO MÍO.', 'AL QUE MADRUGA, LO CEBAN.'],
-  mateo: ['ESTOY CALIENTE.', 'NO ME LAVES LA YERBA.', '¿DULCE? RETIRATE.', 'SOY YO EL QUE CEBA ACÁ.'],
+  alan: ['대체 누가 이걸 운영 서버에 올렸어?', '개념부터 잡고, 그다음엔 총을 쏘는 거야.', '컴파일은 안 돼도 폭발은 끝내주네.', '정신 차려, 예르마!'],
+  malena: ['춤도 못 추는 혁명은 사양할래.', '하나, 둘, 셋... 엎드려!', '반도네온을 울려!', '나랑 있으면 박자를 놓칠 리 없지.'],
+  tano: ['불은 함부로 다루는 게 아니야.', '한 번씩 뒤집어서 석쇠로!', '빵 가져온 사람?', '시간은 걸려도 맛은 보장하지.'],
+  facon: ['길들일 수 없는 망아지는 없어.', '팜파스가 넓어도 난 간다.', '실례. 내 것을 되찾으러 왔어.', '일찍 일어나는 사람이 마테도 먼저 마시지.'],
+  mateo: ['나 아직 뜨겁다고.', '내 마테 잎을 밍밍하게 만들지 마.', '달게 마신다고? 저리 가.', '여기서 마테를 우리는 건 나야.'],
 };
 
 const heroArt = h => [`hero_${h}_a`, `hero_${h}_b`, `hero_${h}_spin`];
@@ -110,13 +110,13 @@ class Title {
     run = null;
     this.rain = 0;
     this.menu = new Menu([
-      { label: 'JUGAR', go: () => show(new Select(1)) },
-      { label: 'DOS JUGADORES', go: () => show(new Select(2)) },
-      ...(save.reached > 0 ? [{ label: 'ELEGIR NIVEL', go: () => show(new Levels()) }] : []),
-      { label: 'CONTROLES', go: () => show(new Controls(() => show(new Title()))) },
-      { label: 'RANKING', go: () => show(new Ranking()) },
-      { label: 'LOGROS', go: () => show(new Achievements()) },
-      { label: 'SONIDO', go: () => show(new Sound(() => show(new Title()))) },
+      { label: '게임 시작', go: () => show(new Select(1)) },
+      { label: '2인 협동', go: () => show(new Select(2)) },
+      ...(save.reached > 0 ? [{ label: '스테이지 선택', go: () => show(new Levels()) }] : []),
+      { label: '조작 방법', go: () => show(new Controls(() => show(new Title()))) },
+      { label: '로컬 순위', go: () => show(new Ranking()) },
+      { label: '업적', go: () => show(new Achievements()) },
+      { label: '소리 설정', go: () => show(new Sound(() => show(new Title()))) },
     ], 220, 330, { gap: 27 });
   }
   update(p) {
@@ -139,14 +139,15 @@ class Title {
     ctx.fillStyle = g; ctx.fillRect(0, 0, 480, VIEW.h);
     const logo = image('ui_logo');
     if (logo) ctx.drawImage(logo, 220 - logo.width / 2, 18 + Math.round(Math.sin(clock / 40) * 4));
+    text('마테 오 무에르테', 220, 298, { align: 0.5, scale: 2, color: GOLD });
     this.menu.draw();
     text('2126 GENTLEMAN PROGRAMMING', VIEW.w - 14, VIEW.h - 18, { align: 1, scale: 1, color: '#cfc6f2' });
     if (this.rain) {
       for (let i = 0; i < 26; i++) drawFrame(ctx, 'ui_pickups', 8, (i * 137) % VIEW.w, ((420 - this.rain) * (4 + (i % 4)) + i * 60) % 700 - 60, { rot: clock / 20 + i });
       drawFrame(ctx, 'hero_mateo_b', 10, 690, Math.min(500, (420 - this.rain) * 14), { scale: 2.4 });
       panel(480, 40, 420, 76, GREEN);
-      text('¡MATEO SE SUMA A LA RONDA!', 690, 58, { align: 0.5, color: GREEN });
-      text('YA PODÉS ELEGIRLO', 690, 86, { align: 0.5 });
+      text('마테오가 합류했습니다!', 690, 58, { align: 0.5, color: GREEN });
+      text('이제 마테오를 고를 수 있습니다', 690, 86, { align: 0.5 });
     }
   }
 }
@@ -182,7 +183,7 @@ class Select {
   }
   draw() {
     cover('story_4', 0, 0.78);
-    const who = this.players > 1 ? `JUGADOR ${this.picked.length + 1}: ELEGÍ TU PERSONAJE` : 'ELEGÍ TU PERSONAJE';
+    const who = this.players > 1 ? `플레이어 ${this.picked.length + 1}: 캐릭터 선택` : '캐릭터 선택';
     center(who, 26, { scale: 3, color: GOLD });
     this.list.forEach((h, i) => {
       const x = 26 + i * 184, on = i === this.i, locked = this.locked(h);
@@ -198,18 +199,18 @@ class Select {
     const h = this.list[this.i], d = HEROES[h];
     panel(26, 304, 908, 196, this.locked(h) ? '#3a3160' : d.color);
     if (this.locked(h)) {
-      center('PERSONAJE SECRETO', 350, { scale: 3, color: DIM });
-      center('PISTA: EN LOS 90, UN PRIMO TE PASABA UN CÓDIGO...', 400);
+      center('숨겨진 캐릭터', 350, { scale: 3, color: DIM });
+      center('힌트: 90년대에 사촌이 알려 주던 그 코드...', 400);
     } else {
       this.demo(h, 160, 480);
       text(d.title, 300, 322, { scale: 3, color: d.color });
       text(d.bio, 300, 354, { color: '#cfc6f2' });
-      this.bar('VIDA', d.hp / 5, 384); this.bar('VELOCIDAD', (d.speed - 2.5) / 2.3, 408); this.bar('SALTO', (d.jump * (d.jumps > 1 ? 1.25 : 1) - 9) / 7.5, 432);
+      this.bar('체력', d.hp / 5, 384); this.bar('속도', (d.speed - 2.5) / 2.3, 408); this.bar('점프', (d.jump * (d.jumps > 1 ? 1.25 : 1) - 9) / 7.5, 432);
       text(d.trait, 610, 384, { color: GREEN });
-      text(`ESPECIAL: ${d.specialName}`, 610, 410, { color: GOLD });
+      text(`필살기: ${d.specialName}`, 610, 410, { color: GOLD });
       wrapText(d.specialText, 26).forEach((l, i) => text(l, 610, 436 + i * 20, { color: '#cfc6f2' }));
     }
-    text('← → ELEGIR   ENTER CONFIRMAR   ESC VOLVER', CX, 512, { align: 0.5, scale: 1, color: DIM });
+    text('← → 선택   ENTER 확인   ESC 뒤로', CX, 512, { align: 0.5, scale: 1, color: DIM });
   }
   bar(label, k, y) {
     text(label, 300, y);
@@ -259,7 +260,7 @@ class Slides {
     const shown = words.slice(0, Math.floor(this.t / 1.5));
     let left = shown.length;
     wrapText(words, 66).forEach((l, i) => { text(l.slice(0, Math.max(0, left)), 84, 452 + i * 24); left -= l.length + 1; });
-    text('ENTER: SEGUIR   ESC: SALTAR', VIEW.w - 16, 522, { align: 1, scale: 1, color: DIM });
+    text('ENTER 계속   ESC 건너뛰기', VIEW.w - 16, 522, { align: 1, scale: 1, color: DIM });
     tapAnywhere(() => this.next());
   }
 }
@@ -292,14 +293,14 @@ class Card {
     if (bg) { ctx.globalAlpha = 0.55; ctx.drawImage(bg, -40 - this.t * 0.2, -120); ctx.globalAlpha = 1; }
     ctx.fillStyle = 'rgba(6,3,18,0.72)'; ctx.fillRect(0, 74, VIEW.w, 130);
     const slide = Math.max(0, 1 - this.t / 18) * 500;
-    text(run.level === SECRET_LEVEL ? 'NIVEL SECRETO' : `NIVEL ${levelNumber(run.level)}`, CX - slide, 94, { align: 0.5, scale: 3, color: GOLD });
+    text(run.level === SECRET_LEVEL ? '비밀 스테이지' : `스테이지 ${levelNumber(run.level)}`, CX - slide, 94, { align: 0.5, scale: 3, color: GOLD });
     text(info.name, CX + slide, 132, { align: 0.5, scale: 4 });
     center(info.hint, 178, { color: GREEN });
     panel(100, 262, 760, 214, HEROES[this.speaker].color);
     drawFit(ctx, 'ui_portraits', PORTRAIT[this.speaker], 112, 270, 210, 203);
     text(HEROES[this.speaker].name, 350, 306, { scale: 3, color: HEROES[this.speaker].color });
     wrapText(this.quip, 38).forEach((l, i) => text(l, 350, 350 + i * 26));
-    center(this.failed ? 'NO SE PUDO CARGAR EL NIVEL. ENTER: REINTENTAR' : this.loaded ? 'ENTER' : 'CEBANDO...', 502, { color: DIM });
+    center(this.failed ? '스테이지를 못 불러왔습니다. ENTER로 재시도' : this.loaded ? 'ENTER' : '마테를 우리는 중...', 502, { color: DIM });
     tapAnywhere(() => (this.failed ? show(new Card()) : this.start()));
   }
 }
@@ -327,8 +328,8 @@ class Play {
     const w = this.world;
     switch (e.type) {
       case 'sfx': audio.sfx(e.name, e.x === undefined ? 0 : Math.max(-1, Math.min(1, (e.x - w.cam.x - CX) / 620))); break;
-      case 'wave': this.banner = { text: '¡EMBOSCADA!', color: '#ff5a6a', t: 0, life: 90 }; break;
-      case 'waveclear': this.banner = { text: 'DESPEJADO →', color: GREEN, t: 0, life: 110 }; break;
+      case 'wave': this.banner = { text: '기습이다!', color: '#ff5a6a', t: 0, life: 90 }; break;
+      case 'waveclear': this.banner = { text: '돌파 완료 →', color: GREEN, t: 0, life: 110 }; break;
       case 'bossintro': this.banner = { text: e.name, color: '#ff5a6a', t: 0, life: 150, boss: true }; audio.play(levelInfo[run.level].bossSong); break;
       case 'bossdie': if (e.last) audio.stop(); break;
       case 'clear': audio.play('clear'); break;
@@ -367,7 +368,7 @@ class Play {
       ctx.fillStyle = `rgba(80,0,20,${0.75 * k})`; ctx.fillRect(0, 454, VIEW.w, 78);
       ctx.fillStyle = `rgba(255,70,90,${k})`;
       for (let x = -((clock * 3) % 48); x < VIEW.w; x += 48) { ctx.fillRect(x, 454, 26, 4); ctx.fillRect(x, 528, 26, 4); }
-      if (clock % 24 < 16) center('¡PELIGRO!', 466, { color: GOLD });
+      if (clock % 24 < 16) center('위험!', 466, { color: GOLD });
       center(b.text, 492, { scale: 4 });
     } else if (clock % 20 < 14) center(b.text, 130, { scale: 3, color: b.color });
   }
@@ -377,7 +378,7 @@ class Play {
     const coop = w.players.length > 1;
     ctx.fillStyle = 'rgba(10,6,26,0.7)'; ctx.fillRect(CX - 96, 6, 192, 38);
     if (!coop) ctx.fillRect(VIEW.w - 204, 6, 146, 34);
-    center(`NIVEL ${levelNumber(run.level)}`, 12, { color: GOLD });
+    center(`스테이지 ${levelNumber(run.level)}`, 12, { color: GOLD });
     center(levelInfo[run.level].name, 32, { scale: 1 });
     if (!coop) { text(String(w.players[0].score).padStart(7, '0'), VIEW.w - 66, 14, { align: 1, scale: 3 }); }
     if (w.combo >= 3) {
@@ -437,13 +438,13 @@ class Tally {
     const w = this.play.world, s = w.stats;
     renderer.world(w, clock);
     panel(230, 90, 500, 350, GOLD);
-    center('¡NIVEL SUPERADO!', 116, { scale: 3, color: GOLD });
+    center('스테이지 클리어!', 116, { scale: 3, color: GOLD });
     const secs = Math.floor(w.time / 60);
-    const rows = [['TIEMPO', `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`], ['ENEMIGOS', s.kills], ['PUNTERÍA', `${s.shots ? Math.min(100, Math.round((s.hits / s.shots) * 100)) : 0}%`], ['COMBO MÁXIMO', s.maxCombo], ['DAÑO RECIBIDO', s.hurts], ['MATE DE ORO', s.gold || save.gold.includes(run.level) ? 'ENCONTRADO' : run.level === SECRET_LEVEL ? '-' : 'ESCONDIDO']];
+    const rows = [['시간', `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`], ['처치 수', s.kills], ['명중률', `${s.shots ? Math.min(100, Math.round((s.hits / s.shots) * 100)) : 0}%`], ['최대 콤보', s.maxCombo], ['피격 수', s.hurts], ['황금 마테 잔', s.gold || save.gold.includes(run.level) ? '발견' : run.level === SECRET_LEVEL ? '-' : '미발견']];
     rows.slice(0, Math.floor(this.t / 12)).forEach(([a, b], i) => { text(a, 266, 172 + i * 30, { color: '#cfc6f2' }); text(b, 694, 172 + i * 30, { align: 1 }); });
-    if (this.t > 80) center(`PUNTOS ${w.players.reduce((n, p) => n + p.score, 0)}`, 366, { scale: 3, color: GREEN });
-    center(`MATES DE ORO: ${save.gold.length}/${GOLD_NEEDED} PARA ABRIR EL QUINCHO`, 408, { scale: 1, color: GOLD });
-    if (clock % 40 < 26) center('ENTER: SEGUIR', 460);
+    if (this.t > 80) center(`점수 ${w.players.reduce((n, p) => n + p.score, 0)}`, 366, { scale: 3, color: GREEN });
+    center(`비밀 구역 해금: 황금 마테 잔 ${save.gold.length}/${GOLD_NEEDED}`, 408, { scale: 1, color: GOLD });
+    if (clock % 40 < 26) center('ENTER 계속', 460);
     tapAnywhere(() => this.next());
   }
 }
@@ -455,11 +456,11 @@ class Pause {
     audio.duck(true);
     const leave = fn => () => { audio.duck(false); fn(); };
     this.menu = new Menu([
-      { label: 'CONTINUAR', go: leave(() => show(this.play)) },
-      { label: 'REINICIAR NIVEL', go: leave(() => show(new Play())) },
-      { label: 'CONTROLES', go: () => show(new Controls(() => show(new Pause(this.play)))) },
-      { label: 'SONIDO', go: () => show(new Sound(() => show(new Pause(this.play)))) },
-      { label: 'SALIR AL MENÚ', go: leave(() => show(new Title())) },
+      { label: '계속하기', go: leave(() => show(this.play)) },
+      { label: '스테이지 다시 시작', go: leave(() => show(new Play())) },
+      { label: '조작 방법', go: () => show(new Controls(() => show(new Pause(this.play)))) },
+      { label: '소리 설정', go: () => show(new Sound(() => show(new Pause(this.play)))) },
+      { label: '메인 메뉴로', go: leave(() => show(new Title())) },
     ], CX, 222, { back: leave(() => show(this.play)) });
   }
   update(p) { if (p.has('key:p') || p.has('key:P')) { audio.duck(false); show(this.play); return; } this.menu.update(p); }
@@ -467,7 +468,7 @@ class Pause {
     this.play.draw();
     ctx.fillStyle = 'rgba(6,3,20,0.66)'; ctx.fillRect(0, 0, VIEW.w, VIEW.h);
     panel(290, 130, 380, 280);
-    center('PAUSA MATERA', 158, { scale: 3, color: GREEN });
+    center('마테 한 잔, 잠시 쉬기', 158, { scale: 3, color: GREEN });
     this.menu.draw();
   }
 }
@@ -481,10 +482,10 @@ class GameOver {
     this.score = run.carry.reduce((n, c) => n + c.score, 0);
     const again = () => { run.carry = null; run.continued = true; show(new Play()); };
     this.menu = new Menu([
-      { label: '¡REVANCHA! (ESTE NIVEL)', go: again },
-      { label: 'EMPEZAR DE CERO', go: () => { run = { heroes: run.heroes, carry: null, level: 0 }; show(new Card()); } },
-      { label: 'CAMBIAR PERSONAJE', go: () => show(new Select(run.heroes.length, run.level)) },
-      { label: 'MENÚ', go: () => show(new Title()) },
+      { label: '이 스테이지 재도전', go: again },
+      { label: '처음부터 시작', go: () => { run = { heroes: run.heroes, carry: null, level: 0 }; show(new Card()); } },
+      { label: '캐릭터 변경', go: () => show(new Select(run.heroes.length, run.level)) },
+      { label: '메인 메뉴', go: () => show(new Title()) },
     ], CX, 364);
     if (qualifies(this.score)) this.entry = new NameEntry(this.score, () => { this.entry = null; });
   }
@@ -492,10 +493,10 @@ class GameOver {
   draw() {
     cover('gameover', 0, 0.35);
     panel(130, 36, 700, 206, '#ff5a6a');
-    center('SE LAVÓ EL MATE', 60, { scale: 6, color: '#ff5a6a' });
-    center('GAME OVER', 122, { scale: 3 });
+    center('마테가 다 식었네', 60, { scale: 6, color: '#ff5a6a' });
+    center('게임 오버', 122, { scale: 3 });
     const w = this.play.world, k = Math.min(1, w.cam.x / Math.max(1, w.level.width - VIEW.w));
-    center(`PUNTOS ${this.score}`, 172, { scale: 3, color: GOLD });
+    center(`점수 ${this.score}`, 172, { scale: 3, color: GOLD });
     center(w.boss ? `${w.boss.name}: LE QUEDABA ${Math.max(1, Math.round((w.boss.hp / w.boss.maxHp) * 100))}%` : `LLEGASTE AL ${Math.round(k * 100)}% DE ${levelInfo[run.level].name}`, 212, { color: '#cfc6f2' });
     if (this.entry) this.entry.draw(262); else this.menu.draw();
   }
@@ -522,14 +523,14 @@ class NameEntry {
   }
   draw(y) {
     panel(300, y, 360, 180, GOLD);
-    center('¡ENTRÁS AL RANKING!', y + 18, { color: GOLD });
+    center('순위에 등록됐습니다!', y + 18, { color: GOLD });
     this.letters.forEach((l, i) => {
       const x = CX + (i - 1) * 74;
       text(l, x, y + 66, { align: 0.5, scale: 6, color: i === this.i ? GREEN : '#fff' });
       if (i === this.i) { text('↑', x, y + 48, { align: 0.5, color: GREEN }); text('↓', x, y + 116, { align: 0.5, color: GREEN }); }
       hits.push({ x: x - 34, y: y + 40, w: 68, h: 46, tap: () => { this.i = i; this.update(new Set(['up'])); } }, { x: x - 34, y: y + 88, w: 68, h: 44, tap: () => { this.i = i; this.update(new Set(['down'])); } });
     });
-    center('ENTER: ACEPTAR', y + 150, { color: DIM });
+    center('ENTER 등록', y + 150, { color: DIM });
     hits.push({ x: 380, y: y + 140, w: 200, h: 36, tap: () => this.commit() });
   }
 }
@@ -543,16 +544,16 @@ class Victory {
   draw() {
     cover('ending', 0, 0.72);
     panel(130, 22, 700, this.entry ? 196 : 146, GREEN);
-    center('¡GANASTE EL MATE!', 42, { scale: 5, color: GREEN });
-    center(`PUNTAJE FINAL ${this.score}`, 92, { scale: 3, color: GOLD });
-    center(run.continued ? 'GRACIAS POR JUGAR. AHORA TE TOCA CEBAR.' : 'INCLUYE 50000 POR LLEGAR SIN REVANCHAS', 130);
+    center('마테를 되찾았다!', 42, { scale: 5, color: GREEN });
+    center(`최종 점수 ${this.score}`, 92, { scale: 3, color: GOLD });
+    center(run.continued ? '플레이해 줘서 고마워요. 이제 당신이 마테를 우릴 차례예요.' : '재도전 없이 클리어한 보너스 50,000점 포함', 130);
     if (this.entry) {
-      center('GRACIAS POR JUGAR. AHORA TE TOCA CEBAR.', 170, { color: '#cfc6f2' });
+      center('플레이해 줘서 고마워요. 이제 당신이 마테를 우릴 차례예요.', 170, { color: '#cfc6f2' });
       this.entry.draw(250);
       return;
     }
     framed('ending', 186, 316);
-    center('ENTER: VOLVER AL MENÚ', 514);
+    center('ENTER 메인 메뉴로', 514);
     tapAnywhere(() => show(new Title()));
   }
 }
@@ -561,44 +562,44 @@ class Victory {
 class Info {
   constructor(back = () => show(new Title())) { this.back = back; }
   update(p) { if (p.has('ok') || p.has('back')) { audio.sfx('back'); this.back(); } }
-  frame(title) { cover('story_4', 0, 0.82); center(title, 26, { scale: 4, color: GOLD }); center('ENTER: VOLVER', 512, { color: DIM }); tapAnywhere(() => this.back()); }
+  frame(title) { cover('story_4', 0, 0.82); center(title, 26, { scale: 4, color: GOLD }); center('ENTER 뒤로', 512, { color: DIM }); tapAnywhere(() => this.back()); }
 }
 class Ranking extends Info {
   draw() {
-    this.frame('RANKING LOCAL');
-    if (!save.scores.length) center('TODAVÍA NO HAY PUNTAJES. ESTRENALO VOS.', 240);
+    this.frame('로컬 순위');
+    if (!save.scores.length) center('아직 기록이 없습니다. 첫 점수를 남겨 보세요.', 240);
     save.scores.forEach((s, i) => {
       const y = 92 + i * 40, color = [GOLD, '#dfe6ff', '#ffab6b'][i] ?? '#fff';
       text(String(i + 1).padStart(2, ' '), 170, y + 8, { color });
       ctx.save(); ctx.beginPath(); ctx.rect(218, y - 6, 40, 36); ctx.clip(); drawFrame(ctx, 'ui_portraits', PORTRAIT[s.hero], 238, y + 18, { scale: 0.28 }); ctx.restore();
       text(s.name, 280, y + 4, { scale: 3, color });
-      text(`NIVEL ${levelNumber(s.level)}`, 420, y + 8, { color: DIM });
+      text(`스테이지 ${levelNumber(s.level)}`, 420, y + 8, { color: DIM });
       text(String(s.score).padStart(7, '0'), 790, y + 4, { scale: 3, align: 1, color });
     });
   }
 }
 class Achievements extends Info {
   draw() {
-    this.frame(`LOGROS ${save.done.length}/${Object.keys(ACHIEVEMENTS).length}`);
+    this.frame(`업적 ${save.done.length}/${Object.keys(ACHIEVEMENTS).length}`);
     Object.entries(ACHIEVEMENTS).forEach(([id, [title, how]], i) => {
       const x = 40 + (i % 2) * 450, y = 86 + Math.floor(i / 2) * 68, on = save.done.includes(id);
       panel(x, y, 430, 58, on ? GOLD : '#3a3160');
       ctx.globalAlpha = on ? 1 : 0.25; drawFrame(ctx, 'ui_pickups', 10, x + 32, y + 29); ctx.globalAlpha = 1;
       text(title, x + 64, y + 12, { color: on ? '#fff' : DIM });
-      text(id === 'konami' && !on ? 'UN SECRETO DE OTRA ÉPOCA' : how, x + 64, y + 36, { scale: 1, color: on ? '#cfc6f2' : DIM });
+      text(id === 'konami' && !on ? '한 시대를 풍미한 비밀' : how, x + 64, y + 36, { scale: 1, color: on ? '#cfc6f2' : DIM });
     });
   }
 }
 class Controls extends Info {
   draw() {
-    this.frame('INSTRUCCIONES');
-    const rows = [['MOVERSE', 'WASD / FLECHAS', 'STICK'], ['DISPARAR', 'X / J', 'X / RT'], ['SALTAR', 'Z / K / ESPACIO', 'A'], ['ESPECIAL', 'C / L', 'Y'], ['CAMBIAR ARMA', 'V / I', 'B / LB'], ['APUNTAR QUIETO', 'SHIFT / U', 'RB'], ['PAUSA / SILENCIO', 'ESC, P / M', 'START']];
-    text('TECLADO', 320, 84, { color: GREEN }); text('JOYSTICK', 560, 84, { color: GREEN });
+    this.frame('조작 안내');
+    const rows = [['이동', 'WASD / 방향키', '스틱'], ['발사', 'X / J', 'X / RT'], ['점프', 'Z / K / 스페이스', 'A'], ['필살기', 'C / L', 'Y'], ['무기 변경', 'V / I', 'B / LB'], ['제자리 조준', 'SHIFT / U', 'RB'], ['일시 정지 / 음소거', 'ESC, P / M', 'START']];
+    text('키보드', 320, 84, { color: GREEN }); text('게임패드', 560, 84, { color: GREEN });
     rows.forEach(([a, b, c], i) => { text(a, 60, 112 + i * 26, { color: '#cfc6f2' }); text(b, 320, 112 + i * 26); text(c, 560, 112 + i * 26); });
     panel(56, 304, 848, 66, PINK);
-    text('DOS JUGADORES', 72, 316, { color: PINK });
-    text('P1: WASD  F TIRO  G SALTO  H ESP  R ARMA', 72, 340, { scale: 1 }); text('P2: FLECHAS  K TIRO  L SALTO  O ESP  I ARMA  (O JOYSTICK)', 420, 340, { scale: 1 });
-    ['SALTÁ Y APUNTÁ: GIRANDO DISPARÁS EN LAS OCHO DIRECCIONES.', 'ABAJO: CUERPO A TIERRA. ABAJO + SALTO: BAJÁS DE LA PLATAFORMA.', 'JUNTÁ LA MISMA ARMA DOS VECES Y SUBE DE NIVEL.', 'CADA NIVEL ESCONDE UN MATE DE ORO DETRÁS DE UNA PARED QUE BRILLA.'].forEach((l, i) => text(l, 60, 388 + i * 28, { color: i === 0 ? GOLD : '#fff' }));
+    text('2인 협동', 72, 316, { color: PINK });
+    text('P1: WASD  F 발사  G 점프  H 필살  R 무기', 72, 340, { scale: 1 }); text('P2: 방향키  K 발사  L 점프  O 필살  I 무기 (또는 패드)', 420, 340, { scale: 1 });
+    ['회전 점프 중에는 8방향으로 발사할 수 있습니다.', '아래로 엎드리고, 아래 + 점프로 발판을 내려갑니다.', '같은 무기를 다시 주우면 무기가 강화됩니다.', '스테이지마다 빛나는 벽 뒤에 황금 마테 잔이 숨겨져 있습니다.'].forEach((l, i) => text(l, 60, 388 + i * 28, { color: i === 0 ? GOLD : '#fff' }));
     drawFrame(ctx, 'hero_alan_spin', 0, 850, 170 - Math.abs(Math.sin(clock / 22)) * 40, { scale: 2, rot: Math.round(clock / 5) * 0.785 });
   }
 }
@@ -608,14 +609,14 @@ class Sound {
     const set = (key, fn) => d => { save[key] = Math.round(Math.max(0, Math.min(1, save[key] + d * 0.1)) * 10) / 10; fn(save[key]); store(); };
     const meter = v => '#'.repeat(Math.round(v * 10)).padEnd(10, '-');
     this.menu = new Menu([
-      { label: () => `MÚSICA  < ${meter(save.music)} >`, change: set('music', v => audio.setMusicVolume(v)) },
-      { label: () => `EFECTOS < ${meter(save.sfx)} >`, change: set('sfx', v => audio.setSfxVolume(v)) },
-      { label: () => (save.muted ? 'ACTIVAR SONIDO' : 'SILENCIAR TODO'), go: toggleMute },
-      { label: 'VOLVER', go: () => this.back() },
+      { label: () => `음악  < ${meter(save.music)} >`, change: set('music', v => audio.setMusicVolume(v)) },
+      { label: () => `효과음 < ${meter(save.sfx)} >`, change: set('sfx', v => audio.setSfxVolume(v)) },
+      { label: () => (save.muted ? '소리 켜기' : '모두 음소거'), go: toggleMute },
+      { label: '뒤로', go: () => this.back() },
     ], CX, 200, { gap: 46, back: () => this.back() });
   }
   update(p) { this.menu.update(p); }
-  draw() { cover('story_4', 0, 0.82); center('SONIDO', 60, { scale: 4, color: GOLD }); this.menu.draw(); center('LA TECLA M SILENCIA EN CUALQUIER MOMENTO', 460, { color: DIM }); }
+  draw() { cover('story_4', 0, 0.82); center('소리 설정', 60, { scale: 4, color: GOLD }); this.menu.draw(); center('게임 중 언제든 M으로 음소거할 수 있습니다.', 460, { color: DIM }); }
 }
 class Levels {
   enter() {
@@ -623,7 +624,7 @@ class Levels {
     this.menu = new Menu(this.list.map(i => ({ label: `${levelNumber(i)}. ${levelInfo[i].name}${save.gold.includes(i) ? ' *' : ''}`, go: () => show(new Select(1, i)) })), CX, 96, { gap: 36, back: () => show(new Title()) });
   }
   update(p) { this.menu.update(p); }
-  draw() { cover('story_4', 0, 0.82); center('ELEGIR NIVEL', 30, { scale: 4, color: GOLD }); this.menu.draw(); center('* MATE DE ORO ENCONTRADO     ESC: VOLVER', 512, { scale: 1, color: DIM }); }
+  draw() { cover('story_4', 0, 0.82); center('스테이지 선택', 30, { scale: 4, color: GOLD }); this.menu.draw(); center('* 황금 마테 잔 발견     ESC 뒤로', 512, { scale: 1, color: DIM }); }
 }
 
 function toggleMute() { save.muted = !save.muted; audio.setMuted(save.muted); store(); }
@@ -635,7 +636,7 @@ function drawToasts() {
   const y = VIEW.h - 70 + Math.max(0, 1 - Math.min(t.t, 200 - t.t) / 14) * 90;
   panel(CX - 190, y, 380, 56, GOLD);
   drawFrame(ctx, 'ui_pickups', 10, CX - 158, y + 28);
-  text('LOGRO DESBLOQUEADO', CX - 126, y + 12, { scale: 1, color: GOLD });
+  text('업적 달성', CX - 126, y + 12, { scale: 1, color: GOLD });
   text(t.title, CX - 126, y + 28);
   if (t.t > 200) toasts.shift();
 }
@@ -660,7 +661,7 @@ function draw() {
   ctx.imageSmoothingEnabled = false;
   screen.draw();
   drawToasts();
-  if (save.muted) text('MUDO', VIEW.w - 8, VIEW.h - 16, { align: 1, scale: 1, color: '#ff8a8a' });
+  if (save.muted) text('음소거', VIEW.w - 8, VIEW.h - 16, { align: 1, scale: 1, color: '#ff8a8a' });
   if (fade > 0) { ctx.fillStyle = `rgba(4,2,14,${fade / 14})`; ctx.fillRect(0, 0, VIEW.w, VIEW.h); fade--; }
 }
 
@@ -680,13 +681,14 @@ export async function boot(root) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && screen instanceof Play) show(new Pause(screen)); });
 
   const note = s => { ctx.fillStyle = '#080412'; ctx.fillRect(0, 0, VIEW.w, VIEW.h); center(s, 260, { scale: 3, color: GREEN }); };
-  note('CALENTANDO EL AGUA...');
+  await document.fonts?.load('700 18px "Mate Hangul"', '마테').catch(() => {});
+  note('마테 물을 데우는 중...');
   try {
     await loadAtlas();
     await need(['ui_title', 'ui_logo', 'ui_portraits', 'ui_pickups', 'ui_fx', 'ui_shots', 'story_4', 'gameover', ...Object.keys(HEROES).flatMap(heroArt)]);
   } catch (error) {
     console.error(error);
-    note('NO SE PUDO CARGAR EL JUEGO. RECARGÁ LA PÁGINA.');
+    note('게임을 못 불러왔습니다. 페이지를 새로고침해 주세요.');
     return;
   }
   need(ENEMY_ART).catch(() => {}); // warmed up in the background; the level card retries

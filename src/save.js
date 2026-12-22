@@ -3,18 +3,18 @@ const KEY = 'mate-o-muerte';
 const TOP = 10;
 
 export const ACHIEVEMENTS = {
-  first: ['PRIMER AMARGO', 'VENCÉ A TU PRIMER JEFE'],
-  untouched: ['NI UN RASGUÑO', 'TERMINÁ UN NIVEL SIN RECIBIR DAÑO'],
-  combo: ['EN LLAMAS', 'LLEGÁ A UN COMBO DE 25'],
-  arsenal: ['ARSENAL COMPLETO', 'USÁ LAS SEIS ARMAS'],
-  gold: ['BRILLA, BRILLA', 'ENCONTRÁ UN MATE DE ORO'],
-  quincho: ['LA LLAVE DEL QUINCHO', 'JUNTÁ CINCO MATES DE ORO'],
-  chori: ['CON CHIMICHURRI', 'DERROTÁ AL CHORIPÁN SUPREMO'],
-  fast: ['SIN PAUSA', 'TERMINÁ UN NIVEL EN MENOS DE 90 SEGUNDOS'],
-  duo: ['MATE COMPARTIDO', 'TERMINÁ UN NIVEL DE A DOS'],
-  breaker: ['ROMPE TODO', 'DESTRUÍ 60 CAJAS'],
-  konami: ['ME LO CONTÓ UN PRIMO', '↑ ↑ ↓ ↓ ← → ← → B A'],
-  win: ['MATE GANADO', 'DERROTÁ A YERMA-9000'],
+  first: ['첫 모금', '첫 보스 처치'],
+  untouched: ['상처 하나 없이', '피해 없이 스테이지 클리어'],
+  combo: ['불붙었다', '25콤보 달성'],
+  arsenal: ['완전 무장', '무기 6종 모두 사용'],
+  gold: ['반짝반짝', '황금 마테 잔 발견'],
+  quincho: ['바비큐장 열쇠', '황금 마테 잔 5개 수집'],
+  chori: ['치미추리 소스를 곁들여', '최강의 초리판 처치'],
+  fast: ['쉬지 않고', '90초 안에 스테이지 클리어'],
+  duo: ['함께 마시는 마테', '2인 협동으로 스테이지 클리어'],
+  breaker: ['모조리 부숴라', '상자 60개 파괴'],
+  konami: ['사촌이 알려 준 비밀', '↑ ↑ ↓ ↓ ← → ← → B A'],
+  win: ['되찾은 마테', '예르마-9000 처치'],
 };
 export const GOLD_NEEDED = 5;
 
