@@ -2,7 +2,7 @@
 
 **은하계의 마지막 마테를 되찾는 아르헨티나풍 레트로 런앤건.** 2126년, AI 예르마-9000이 온 우주의 마테 잎을 훔칩니다. 방송 중 빈 마테 잔을 들어 올린 알란은 동료들과 은하를 가로지릅니다.
 
-[원작 플레이 (스페인어)](https://gentleman-programming.github.io/mate-o-muerte/) · [원작 저장소](https://github.com/Gentleman-Programming/mate-o-muerte) · [스페인어 원문](README.es.md) · [라이선스](LICENSE)
+[한국어판 플레이](https://sigco3111.github.io/mate-o-muerte-ko/) · [원작 플레이 (스페인어)](https://gentleman-programming.github.io/mate-o-muerte/) · [원작 저장소](https://github.com/Gentleman-Programming/mate-o-muerte) · [스페인어 원문](README.es.md) · [라이선스](LICENSE)
 
 ![한국어판 타이틀 메뉴](docs/img/ko-title.jpg)
 
