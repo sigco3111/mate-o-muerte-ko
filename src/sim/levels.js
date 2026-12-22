@@ -78,7 +78,7 @@ const L = -1, R = 1;
 
 const LEVELS = [
   // 1. Basic combat: every control is taught by the terrain.
-  () => new Builder({ id: 'l1', name: 'SELVA MISIONERA', hint: 'RECUPERÁ LA YERBA', boss: 'b1', weather: 'spores', song: 'l1', arenaPlats: [[150, 110, 150], [660, 110, 150]] })
+  () => new Builder({ id: 'l1', name: '미시오네스 정글', hint: '마테 잎을 되찾아라', boss: 'b1', weather: 'spores', song: 'l1', arenaPlats: [[150, 110, 150], [660, 110, 150]] })
     .g(900).sign(250, 'move').sign(620, 'shoot').prop(420).e('trooper', 860, 0, { near: 320 }).c(700, 0, 'star')
     .g(520, 372).e('trooper', 260).e('trooper', 430).sign(120, 'jump')
     .gap(110)
@@ -96,7 +96,7 @@ const LEVELS = [
     .g(700).stream(0, 640, 'trooper', 80, 3, 6).spikes(250).p(210, 100, 150).k('shield', 285, 130),
 
   // 2. Snipers appear at the windows of the buildings.
-  () => new Builder({ id: 'l2', name: 'CIUDAD CAÍDA', hint: 'OJO CON LAS VENTANAS', boss: 'b2', weather: 'rain', song: 'l2', arenaPlats: [[90, 130, 200], [380, 175, 200], [670, 130, 200]] })
+  () => new Builder({ id: 'l2', name: '폐허가 된 도시', hint: '창문을 조심해', boss: 'b2', weather: 'rain', song: 'l2', arenaPlats: [[90, 130, 200], [380, 175, 200], [670, 130, 200]] })
     .g(1100).facade(380, 560, 3).window(470, 1).window(660, 2, 60).window(850, 1, 110, 'laser').e('trooper', 520).e('trooper', 980).sign(200, 'windows')
     .gap(120)
     .g(760).p(120, 110, 180).p(360, 215, 180).k('life', 490, 245).e('sniper', 440, 215).e('trooper', 560).c(640).c(640, 50, 'heart').pod('homing', 300)
@@ -112,7 +112,7 @@ const LEVELS = [
     .g(640).e('mine', 260).e('mine', 380).e('trooper', 520).barrel(420).c(560, 0, 'star'),
 
   // 3. Moving platforms over the void, in the dark.
-  () => new Builder({ id: 'l3', name: 'CAVERNAS DE LA LUZ MALA', hint: 'NADA QUEDA QUIETO ACÁ ABAJO', boss: 'b3', weather: 'motes', dark: 0.62, song: 'l3', arenaPlats: [[120, 120, 160], [680, 120, 160]] })
+  () => new Builder({ id: 'l3', name: '사악한 빛의 동굴', hint: '지하에선 모든 게 움직인다', boss: 'b3', weather: 'motes', dark: 0.62, song: 'l3', arenaPlats: [[120, 120, 160], [680, 120, 160]] })
     .g(760).e('bat', 420, 300).e('bat', 560, 320).e('trooper', 650).sign(200, 'platforms')
     .gap(330).move(110, 10, 120, 90, 0, 240)
     .g(520).e('mine', 240).e('bat', 330, 300).p(160, 110, 150).k('star', 230, 140)
@@ -129,7 +129,7 @@ const LEVELS = [
     .g(560).stream(0, 500, 'bat', 90, 3, 6).e('mine', 330).c(400, 0, 'rocket'),
 
   // 4. Lasers with a rhythm, retractable spikes and turrets.
-  () => new Builder({ id: 'l4', name: 'BASE YERMA', hint: 'APRENDÉ EL RITMO DE LAS TRAMPAS', boss: 'b4', weather: 'embers', song: 'l4', arenaPlats: [[200, 120, 150], [610, 120, 150]] })
+  () => new Builder({ id: 'l4', name: '예르마 기지', hint: '함정의 박자를 읽어라', boss: 'b4', weather: 'embers', song: 'l4', arenaPlats: [[200, 120, 150], [610, 120, 150]] })
     .g(880).e('turret', 480).e('trooper', 640).laser(700).sign(260, 'lasers').barrel(560)
     .g(560, 372).e('shield', 300).laser(140, 0, 210, 60).spikes(420, 80, { period: 150, on: 75 })
     .gap(130)
@@ -145,7 +145,7 @@ const LEVELS = [
     .g(620).e('shield', 280).e('shield', 420).e('sniper', 540).pod('spread', 320),
 
   // 5. Buggies charge through the dunes while the wind pushes back.
-  () => new Builder({ id: 'l5', name: 'DESIERTO DEL ZONDA', hint: 'EL VIENTO TAMBIÉN PELEA', boss: 'b5', weather: 'sand', gusts: true, song: 'l5', arenaPlats: [[130, 120, 170], [660, 120, 170]] })
+  () => new Builder({ id: 'l5', name: '존다 사막', hint: '바람도 싸움에 끼어든다', boss: 'b5', weather: 'sand', gusts: true, song: 'l5', arenaPlats: [[130, 120, 170], [660, 120, 170]] })
     .g(1300).e('buggy', 980).e('trooper', 560).p(420, 110, 170).p(760, 120, 170).c(300).sign(220, 'buggies')
     .gap(130)
     .g(620, 382).e('sniper', 420).e('drone', 300, 220).spikes(250).pod('rocket', 320)
@@ -161,7 +161,7 @@ const LEVELS = [
     .g(900, 432).stream(0, 800, 'drone', 90, 3, 7).e('buggy', 760).p(280, 115, 180).p(560, 115, 180).pod('laser', 300),
 
   // 6. Ice: speed is easy to gain and hard to lose.
-  () => new Builder({ id: 'l6', name: 'CORDILLERA BLANCA', hint: 'FRENAR ES OPCIONAL', boss: 'b6', weather: 'snow', ice: true, song: 'l6', arenaPlats: [[180, 120, 150], [630, 120, 150]], arenaOpts: { ice: true } })
+  () => new Builder({ id: 'l6', name: '하얀 산맥', hint: '멈추는 건 선택이다', boss: 'b6', weather: 'snow', ice: true, song: 'l6', arenaPlats: [[180, 120, 150], [630, 120, 150]], arenaOpts: { ice: true } })
     .g(900).e('yeti', 640).e('trooper', 460).sign(200, 'ice').icicle(560, 360)
     .gap(120)
     .g(520).spikes(240).e('drone', 300, 230).e('trooper', 440)
@@ -179,7 +179,7 @@ const LEVELS = [
     .g(560).e('yeti', 300).e('yeti', 460).c(180, 0, 'heart'),
 
   // 7. Conveyor belts, presses and saws.
-  () => new Builder({ id: 'l7', name: 'FÁBRICA DE POLVILLO', hint: 'LA CINTA NO PERDONA', boss: 'b7', weather: 'embers', song: 'l7', arenaPlats: [[60, 100, 170], [330, 170, 170]], arenaBelt: true })
+  () => new Builder({ id: 'l7', name: '가루 공장', hint: '컨베이어는 기다려 주지 않는다', boss: 'b7', weather: 'embers', song: 'l7', arenaPlats: [[60, 100, 170], [330, 170, 170]], arenaBelt: true })
     .g(980).belt(380, 460, -1.8).e('worker', 640, 18).e('trooper', 860).sign(200, 'belts')
     .gap(130)
     .g(860).belt(120, 600, 2).press(300).press(520, 70).e('worker', 780)
@@ -196,7 +196,7 @@ const LEVELS = [
     .g(560).e('shield', 260).e('worker', 380).e('sniper', 500).barrel(440),
 
   // 8. Mutants that burst into bombs, and pools of acid.
-  () => new Builder({ id: 'l8', name: 'LABORATORIO GUALICHO', hint: 'NO TOQUES NADA', boss: 'b8', weather: 'bubbles', song: 'l8', arenaPlats: [[140, 120, 160], [660, 120, 160]] })
+  () => new Builder({ id: 'l8', name: '과리초 연구소', hint: '아무것도 만지지 마', boss: 'b8', weather: 'bubbles', song: 'l8', arenaPlats: [[140, 120, 160], [660, 120, 160]] })
     .g(880).prop(300, 620).e('mutant', 620, 0, { near: 260 }).e('trooper', 460).sign(180, 'mutants')
     .pool(150).p(35, 10, 80)
     .g(660).prop(200, 460).e('mutant', 460, 0, { near: 240 }).e('drone', 300, 230).c(560, 0, 'flame')
@@ -212,7 +212,7 @@ const LEVELS = [
     .g(520).e('mutant', 300).c(400, 0, 'homing').c(400, 50),
 
   // 9. Low gravity: long floating jumps over open space.
-  () => new Builder({ id: 'l9', name: 'NAVE NODRIZA', hint: 'EL MATE FLOTA. VOS TAMBIÉN', boss: 'b9', weather: 'stars', gravity: 0.27, jumpScale: 0.84, top: -300, song: 'l9', arenaPlats: [[120, 130, 160], [400, 230, 160], [680, 130, 160]] })
+  () => new Builder({ id: 'l9', name: '우주 모선', hint: '마테도 너도 둥둥 뜬다', boss: 'b9', weather: 'stars', gravity: 0.27, jumpScale: 0.84, top: -300, song: 'l9', arenaPlats: [[120, 130, 160], [400, 230, 160], [680, 130, 160]] })
     .g(820).e('trooper', 520).e('jelly', 640, 200).sign(220, 'gravity')
     .gap(300).p(100, 60, 110)
     .g(420, 382).e('elite', 300, 60).p(120, 170, 130).k('star', 185, 200)
@@ -228,7 +228,7 @@ const LEVELS = [
     .g(560).stream(0, 500, 'jelly', 130, 2, 4).e('elite', 420, 90).c(300, 0, 'laser'),
 
   // 10. Everything at once.
-  () => new Builder({ id: 'l10', name: 'FORTALEZA YERMA-9000', hint: 'ESTO SE TERMINA HOY', boss: 'b10a', weather: 'embers', song: 'l10', bossSong: 'finalboss', arenaPlats: [[110, 125, 170], [395, 210, 170], [680, 125, 170]] })
+  () => new Builder({ id: 'l10', name: '예르마-9000 요새', hint: '오늘 끝낸다', boss: 'b10a', weather: 'embers', song: 'l10', bossSong: 'finalboss', arenaPlats: [[110, 125, 170], [395, 210, 170], [680, 125, 170]] })
     .g(900).e('elite', 560, 80).e('shield', 720).laser(420).sign(200, 'final')
     .gap(130)
     .g(680).spikes(200, 70, { period: 140, on: 70 }).e('turret', 420).e('worker', 580).pod('rocket', 340)
@@ -244,7 +244,7 @@ const LEVELS = [
     .g(1000, 432).cp(60).stream(60, 900, 'elite', 150, 2, 4).e('turret', 400).e('turret', 760, 0, { phase: 90 }).spikes(560, 70).k('life', 880, 30).pod('laser', 420).p(500, 118, 170),
 
   // Secret: the hidden barbecue. Short, generous and ridiculous.
-  () => new Builder({ id: 'l11', name: 'EL QUINCHO OCULTO', hint: 'NIVEL SECRETO: HAY CHORIPÁN', boss: 'b11', weather: 'fireflies', song: 'l11', secret: true, arenaPlats: [[150, 118, 160], [650, 118, 160]] })
+  () => new Builder({ id: 'l11', name: '숨겨진 바비큐장', hint: '비밀 스테이지: 초리판이 있다', boss: 'b11', weather: 'fireflies', song: 'l11', secret: true, arenaPlats: [[150, 118, 160], [650, 118, 160]] })
     .g(900).k('star', 300, 40).k('star', 350, 40).k('star', 400, 40).e('mine', 600).e('mine', 680).e('mine', 760).prop(500)
     .pool(150, { fire: true }).p(35, 10, 80)
     .g(700).p(160, 110, 150).p(360, 210, 150).k('life', 435, 240).e('yeti', 540).k('star', 200, 140).k('star', 260, 140)
